@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Nunito:wght@400;700&display=swap');
+:root { --night: #17213f; --dusk: #37518a; --paper: #f4ecd8; --ink: #3b3a4f; --gold: #d8b56a; --teal: #2f7f86; --red: #9c3b3b; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: var(--ink); font: 1rem/1.6 Nunito, system-ui, sans-serif;
+  background:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 110px, #fff, transparent),
+    radial-gradient(2px 2px at 190px 60px, #ffe9ad, transparent),
+    var(--night);
+  background-size: 230px 170px; }
+header { text-align: center; padding: 2.5rem 1rem 1rem; color: var(--gold); }
+h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; line-height: 1.2; margin: 0 0 .5rem; }
+h1 { font-size: 3.2rem; text-shadow: 0 0 18px #d8b56a88; }
+h1::after { content: '✦'; display: block; font-size: 1.2rem; }
+main { display: grid; grid-template-columns: 22rem 1fr; gap: 2rem; max-width: 66rem; margin: 1rem auto 3rem; padding: 0 1rem; align-items: start; }
+section > h2 { color: var(--paper); }
+section > p { color: var(--paper); }
+.editor, article { background: var(--paper); padding: 1.5rem; border: 2px solid var(--gold); border-radius: 14px; outline: 1px solid var(--gold); outline-offset: 4px; }
+article { margin-bottom: 1.5rem; overflow-wrap: anywhere; }
+article p { white-space: pre-wrap; }
+label { display: block; margin-bottom: .8rem; font-weight: 700; }
+input, textarea { display: block; width: 100%; padding: .5rem .7rem; font: inherit; background: #fffaf0; border: 1px solid #b9a67c; border-radius: 8px; resize: vertical; }
+button { font: inherit; font-weight: 700; background: var(--dusk); color: #fff; border: 2px solid var(--gold); border-radius: 999px; padding: .45rem 1.4rem; cursor: pointer; }
+button:hover { background: var(--teal); }
+button.danger { background: none; border: 0; color: var(--red); padding: 0; text-decoration: underline; }
+a { color: var(--teal); font-weight: 700; }
+.editor > a { margin-left: 1rem; }
+.actions { display: flex; gap: 1rem; }
+.errors { color: var(--red); padding-left: 1.2rem; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+@media (max-width: 48rem) { main { grid-template-columns: 1fr; } }
