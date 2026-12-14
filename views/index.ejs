@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post Blog</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><h1>Post Blog</h1></header>
+  <main>
+    <form class="editor" method="post" action="<%= editId ? `/posts/${editId}?_method=PUT` : '/posts' %>">
+      <h2><%= editId ? 'Edit post' : 'New post' %></h2>
+      <% if (errors.length) { %>
+        <ul class="errors" role="alert"><% errors.forEach((e) => { %><li><%= e %></li><% }) %></ul>
+      <% } %>
+      <label>Title <input name="title" required maxlength="120" value="<%= form.title || '' %>"></label>
+      <label>Author <input name="author" required maxlength="60" value="<%= form.author || '' %>"></label>
+      <label>Description <textarea name="description" required maxlength="5000" rows="6"><%= form.description || '' %></textarea></label>
+      <button><%= editId ? 'Save changes' : 'Publish post' %></button>
+      <% if (editId) { %><a href="/posts">Cancel</a><% } %>
+    </form>
+
+    <section>
+      <h2>All posts (<%= posts.length %>)</h2>
+      <% if (!posts.length) { %><p>No posts yet. Write the first one using the form.</p><% } %>
+      <% posts.forEach((post) => { %>
+        <article>
+          <h3><%= post.title %></h3>
+          <small>by <%= post.author %>, <%= post.createdAt.toLocaleDateString('en-GB') %></small>
+          <p><%= post.description %></p>
+          <div class="actions">
+            <a href="/posts/<%= post._id %>/edit">Edit</a>
+            <form method="post" action="/posts/<%= post._id %>?_method=DELETE" class="delete">
+              <button class="danger">Delete</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </section>
+  </main>
+  <script src="/main.js"></script>
+</body>
+</html>
